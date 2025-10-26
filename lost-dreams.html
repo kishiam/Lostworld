@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فدا شدن علایق - زیر بار مدرک</title>
+    <style>
+        /* ==========================
+           متغیرهای رنگی و فونت
+        ========================== */
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --text-primary: #e8e9ed;
+            --text-secondary: #9ca3af;
+            --accent: #60a5fa;
+            --accent-hover: #3b82f6;
+            --border: #374151;
+        }
+
+```
+    /* ==========================
+       تنظیمات کلی
+    ========================== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Vazirmatn', 'Sahel', Tahoma, sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.8;
+        font-size: 18px;
+        overflow-x: hidden;
+    }
+
+    /* ==========================
+       انیمیشن Fade In
+    ========================== */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    /* انیمیشن محو شدن */
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+        to {
+            opacity: 0.3;
+            filter: grayscale(100%);
+        }
+    }
+
+    /* ==========================
+       Header و Navigation
+    ========================== */
+    header {
+        background-color: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+    }
+
+    nav a {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+    }
+
+    nav a:hover {
+        color: var(--accent);
+        background-color: rgba(96, 165, 250, 0.1);
+    }
+
+    nav a.active {
+        color: var(--accent);
+        border-bottom: 2px solid var(--accent);
+    }
+
+    /* منوی موبایل */
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* ==========================
+       Main Container
+    ========================== */
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+    }
+
+    /* ==========================
+       عنوان صفحه
+    ========================== */
+    .page-title {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        color: var(--accent);
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    /* ==========================
+       محتوای متنی
+    ========================== */
+    .content p {
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+    }
+
+    .content strong {
+        color: var(--accent);
+    }
+
+    /* ==========================
+       Blockquote
+    ========================== */
+    blockquote {
+        background-color: var(--bg-secondary);
+        border-right: 4px solid var(--accent);
+        padding: 1.5rem 2rem;
+        margin: 3rem 0;
+        font-style: italic;
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        border-radius: 8px;
+    }
+
+    blockquote strong {
+        color: var(--accent);
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    /* ==========================
+       بخش‌های محتوایی
+    ========================== */
+    .content-section {
+        margin: 3rem 0;
+        padding: 2rem;
+        background-color: rgba(26, 31, 58, 0.5);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+
+    .content-section h2 {
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    /* ==========================
+       کارت‌های استعداد
+    ========================== */
+    .talents-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .talent-card {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.5s ease;
+    }
+
+    .talent-card:hover {
+        animation: fadeOut 2s ease-in-out forwards;
+    }
+
+    .talent-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .talent-card h3 {
+        color: var(--accent);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+    }
+
+    .talent-card p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* ==========================
+       Navigation Buttons
+    ========================== */
+    .page-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 4rem;
+        gap: 1rem;
+    }
+
+    .nav-btn {
+        background-color: var(--accent);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-family: inherit;
+    }
+
+    .nav-btn:hover {
+        background-color: var(--accent-hover);
+        transform: scale(1.02);
+    }
+
+    .nav-btn.secondary {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border);
+    }
+
+    .nav-btn.secondary:hover {
+        border-color: var(--accent);
+        background-color: rgba(96, 165, 250, 0.1);
+    }
+
+    /* ==========================
+       Footer
+    ========================== */
+    footer {
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 2rem 1.5rem;
+        margin-top: 4rem;
+        color: var(--text-secondary);
+    }
+
+    footer a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* ==========================
+       Responsive Design
+    ========================== */
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        nav ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background-color: var(--bg-secondary);
+            flex-direction: column;
+            padding: 1rem;
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        nav ul.show {
+            display: flex;
+        }
+
+        nav a {
+            display: block;
+            padding: 1rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+        }
+
+        .page-navigation {
+            flex-direction: column;
+        }
+
+        .nav-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .content-section {
+            padding: 1.5rem;
+        }
+
+        .talents-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            font-size: 16px;
+        }
+
+        .container {
+            padding: 2rem 1rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        blockquote {
+            font-size: 1rem;
+            padding: 1rem 1.5rem;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">زیر بار مدرک، رویایم شکست</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="gifted.html">مدارس تیزهوشان</a></li>
+                    <li><a href="forced-experiment.html">تجربی اجباری</a></li>
+                    <li><a href="lost-dreams.html" class="active">فدا شدن علایق</a></li>
+                    <li><a href="job-crisis.html">بازار کار</a></li>
+                    <li><a href="about.html">درباره من</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+```
+<!-- Main Content -->
+<main class="container fade-in">
+    <h1 class="page-title">رویاهای گمشده: وقتی علاقه زیر جزوه دفن می‌شود</h1>
+
+    <div class="content">
+        <p>یک روزی می‌خواستم نقاش باشم.<br>
+        بعد گفتند: <strong>«نقاشی شغل نیست، سرگرمیه.»</strong></p>
+
+        <p>یک روزی می‌خواستم موسیقی بسازم.<br>
+        گفتند: <strong>«اول درست درس بخون، بعد به این چیزا فکر کن.»</strong></p>
+
+        <p>یک روزی می‌خواستم فوتبالیست بشوم.<br>
+        گفتند: <strong>«تو باید مهندس بشی.»</strong></p>
+
+        <p>حالا دیگر نمی‌خواهم چیزی باشم.<br>
+        فقط می‌خواهم امتحان‌ها تمام شوند.</p>
+    </div>
+
+    <blockquote>
+        <strong>«من هنوز شعر می‌نویسم.</strong><br>
+        ولی فقط تو حاشیه جزوه‌هام.<br>
+        جایی که هیچ‌کس نمی‌بیند.»
+    </blockquote>
+
+    <div class="content-section">
+        <h2>استعدادهای دفن‌شده</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+            <em>موس را روی هر کارت ببر تا ببینی چطور محو می‌شوند...</em>
+        </p>
+    </div>
+
+    <div class="talents-grid">
+        <div class="talent-card">
+            <div class="talent-icon">🎨</div>
+            <h3>نقاشی</h3>
+            <p>قلم‌موهایم را گذاشتم توی کشو.<br>
+            حالا فقط مداد برای حل تست دارم.</p>
+        </div>
+
+        <div class="talent-card">
+            <div class="talent-icon">🎸</div>
+            <h3>موسیقی</h3>
+            <p>گیتارم روی قفسه گرد گرفته.<br>
+            حالا فقط صدای ضبط کلاس کنکور را می‌شنوم.</p>
+        </div>
+
+        <div class="talent-card">
+            <div class="talent-icon">✍️</div>
+            <h3>نویسندگی</h3>
+            <p>دفتر خاطراتم نیمه‌کاره مانده.<br>
+            حالا فقط جزوه می‌نویسم.</p>
+        </div>
+
+        <div class="talent-card">
+            <div class="talent-icon">💻</div>
+            <h3>برنامه‌نویسی</h3>
+            <p>یک بار سایت ساختم برای خودم.<br>
+            گفتند: «وقتت را تلف نکن، برو حل تست.»</p>
+        </div>
+
+        <div class="talent-card">
+            <div class="talent-icon">⚽</div>
+            <h3>ورزش</h3>
+            <p>توپم زیر تخت خاک می‌خورد.<br>
+            حالا فقط از خانه تا مدرسه راه می‌روم.</p>
+        </div>
+
+        <div class="talent-card">
+            <div class="talent-icon">📸</div>
+            <h3>عکاسی</h3>
+            <p>دوربینم را فروختم برای خرید کتاب کنکور.<br>
+            حالا فقط عکس جزوه‌ها را می‌گیرم.</p>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>نظام آموزشی ما فقط یک نوع ذهن را می‌پذیرد</h2>
+        
+        <p>ذهنی که می‌تواند حفظ کند و تست بزند.</p>
+
+        <p><strong>بقیه استعدادها؟<br>
+        بقیه رویاها؟<br>
+        بقیه توانایی‌ها؟</strong></p>
+
+        <p style="font-size: 1.3rem; color: var(--accent); text-align: center; margin: 2rem 0;">
+            «بعد از کنکور.»
+        </p>
+
+        <p>ولی بعد از کنکور، دیگر آن آدم نیستیم که بودیم.</p>
+    </div>
+
+    <div class="content">
+        <p style="text-align: center; font-size: 1.2rem; margin: 3rem 0;">
+            <strong>به همه کسانی که علاقه‌شان را فراموش کرده‌اند:</strong>
+        </p>
+
+        <p>هنوز دیر نشده.<br>
+        شاید نقاش بزرگی نشوی، ولی می‌توانی نقاشی کنی.<br>
+        شاید نوازنده معروفی نشوی، ولی می‌توانی موسیقی بسازی.</p>
+
+        <p><strong>رویاهایمان لایق زنده ماندن هستند.<br>
+        حتی اگر فقط در حاشیه جزوه باشند.</strong></p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="page-navigation">
+        <a href="forced-experiment.html" class="nav-btn secondary">← صفحه قبلی</a>
+        <a href="job-crisis.html" class="nav-btn">صفحه بعدی: بازار کار →</a>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>ساخته شده با درد و امید توسط یک دانش‌آموز ایرانی</p>
+    <p>۱۴۰۴ | <a href="index.html">بازگشت به صفحه اصلی</a></p>
+</footer>
+
+<script>
+    // منوی موبایل
+    function toggleMenu() {
+        const menu = document.getElementById('navMenu');
+        menu.classList.toggle('show');
+    }
+
+    // بستن منو با کلیک روی لینک
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('show');
+        });
+    });
+</script>
+```
+
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدارس تیزهوشان - زیر بار مدرک</title>
+    <style>
+        /* ==========================
+           متغیرهای رنگی و فونت
+        ========================== */
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --text-primary: #e8e9ed;
+            --text-secondary: #9ca3af;
+            --accent: #60a5fa;
+            --accent-hover: #3b82f6;
+            --border: #374151;
+        }
+
+```
+    /* ==========================
+       تنظیمات کلی
+    ========================== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Vazirmatn', 'Sahel', Tahoma, sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.8;
+        font-size: 18px;
+        overflow-x: hidden;
+    }
+
+    /* ==========================
+       انیمیشن Fade In
+    ========================== */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    /* ==========================
+       Header و Navigation
+    ========================== */
+    header {
+        background-color: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+    }
+
+    nav a {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+    }
+
+    nav a:hover {
+        color: var(--accent);
+        background-color: rgba(96, 165, 250, 0.1);
+    }
+
+    nav a.active {
+        color: var(--accent);
+        border-bottom: 2px solid var(--accent);
+    }
+
+    /* منوی موبایل */
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* ==========================
+       Main Container
+    ========================== */
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+    }
+
+    /* ==========================
+       عنوان صفحه
+    ========================== */
+    .page-title {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        color: var(--accent);
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    /* ==========================
+       محتوای متنی
+    ========================== */
+    .content p {
+        margin-bottom: 1.5rem;
+        color: var(--text-primary);
+    }
+
+    .content strong {
+        color: var(--accent);
+    }
+
+    /* ==========================
+       Blockquote
+    ========================== */
+    blockquote {
+        background-color: var(--bg-secondary);
+        border-right: 4px solid var(--accent);
+        padding: 1.5rem 2rem;
+        margin: 3rem 0;
+        font-style: italic;
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        border-radius: 8px;
+    }
+
+    blockquote strong {
+        color: var(--accent);
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    /* ==========================
+       بخش‌های محتوایی
+    ========================== */
+    .content-section {
+        margin: 3rem 0;
+        padding: 2rem;
+        background-color: rgba(26, 31, 58, 0.5);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+
+    .content-section h2 {
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    /* ==========================
+       Navigation Buttons
+    ========================== */
+    .page-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 4rem;
+        gap: 1rem;
+    }
+
+    .nav-btn {
+        background-color: var(--accent);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-family: inherit;
+    }
+
+    .nav-btn:hover {
+        background-color: var(--accent-hover);
+        transform: scale(1.02);
+    }
+
+    .nav-btn.secondary {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border);
+    }
+
+    .nav-btn.secondary:hover {
+        border-color: var(--accent);
+        background-color: rgba(96, 165, 250, 0.1);
+    }
+
+    /* ==========================
+       Footer
+    ========================== */
+    footer {
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 2rem 1.5rem;
+        margin-top: 4rem;
+        color: var(--text-secondary);
+    }
+
+    footer a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* ==========================
+       Responsive Design
+    ========================== */
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        nav ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background-color: var(--bg-secondary);
+            flex-direction: column;
+            padding: 1rem;
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        nav ul.show {
+            display: flex;
+        }
+
+        nav a {
+            display: block;
+            padding: 1rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+        }
+
+        .page-navigation {
+            flex-direction: column;
+        }
+
+        .nav-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .content-section {
+            padding: 1.5rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            font-size: 16px;
+        }
+
+        .container {
+            padding: 2rem 1rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+
+        blockquote {
+            font-size: 1rem;
+            padding: 1rem 1.5rem;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">زیر بار مدرک، رویایم شکست</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">صفحه اصلی</a></li>
+                    <li><a href="gifted.html" class="active">مدارس تیزهوشان</a></li>
+                    <li><a href="forced-experiment.html">تجربی اجباری</a></li>
+                    <li><a href="lost-dreams.html">فدا شدن علایق</a></li>
+                    <li><a href="job-crisis.html">بازار کار</a></li>
+                    <li><a href="about.html">درباره من</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+```
+<!-- Main Content -->
+<main class="container fade-in">
+    <h1 class="page-title">مدارس تیزهوشان: جایی که استعداد می‌سوزد</h1>
+
+    <div class="content">
+        <p>وقتی به تیزهوشان قبول شدم، همه تبریک گفتند.<br>
+        خانواده افتخار می‌کردند. معلم‌ها می‌گفتند آینده روشنی داری.</p>
+
+        <p><strong>ولی هیچ‌کس نگفت که آنجا چه قیمتی باید بپردازی.</strong></p>
+    </div>
+
+    <div class="content-section">
+        <p>در تیزهوشان، تو فقط یک عدد هستی.<br>
+        عددی که باید از عدد کنار دستی‌ات بیشتر باشد.</p>
+
+        <p>رقابت فقط برای رتبه کنکور نیست.<br>
+        رقابت برای اینکه ثابت کنی شایسته بودی که اینجا باشی.</p>
+
+        <p>هر روز صبح با این فکر بیدار می‌شوم:<br>
+        <strong>«امروز اگر نمره خوب نگیرم، یعنی من کافی نیستم؟»</strong></p>
+    </div>
+
+    <blockquote>
+        <strong>«در تیزهوشان یاد گرفتم که سرعت مهم‌تر از عمق است.</strong><br>
+        حفظ کردن مهم‌تر از فهمیدن.<br>
+        و نمره مهم‌تر از یادگیری واقعی.»
+    </blockquote>
+
+    <div class="content">
+        <p>اضطراب امتحان دیگر بخشی از زندگی من شده.<br>
+        شب‌ها تا دیروقت بیدارم، نه چون می‌خواهم، چون می‌ترسم.</p>
+
+        <p>می‌ترسم که جا بمانم.<br>
+        می‌ترسم که ناامیدشان کنم.<br>
+        می‌ترسم که ثابت بشود من اشتباهی اینجا آمده‌ام.</p>
+
+        <p>و وقتی به معلم می‌گویم خسته‌ام، جواب می‌شنوم:<br>
+        <strong>«تو که تیزهوشانی، باید تحمل کنی.»</strong></p>
+    </div>
+
+    <div class="content-section">
+        <h2>انگار تیزهوش بودن یعنی حق نداری انسان باشی</h2>
+        
+        <p>این فقط داستان من نیست.<br>
+        این داستان هر دانش‌آموزی است که زیر بار "استعداد" خم شده.</p>
+
+        <p><strong>ما تیزهوش نیستیم.</strong><br>
+        ما فقط بچه‌هایی هستیم که حق داریم خسته باشیم.</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="page-navigation">
+        <a href="index.html" class="nav-btn secondary">← بازگشت به خانه</a>
+        <a href="forced-experiment.html" class="nav-btn">صفحه بعدی: تجربی اجباری →</a>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>ساخته شده با درد و امید توسط یک دانش‌آموز ایرانی</p>
+    <p>۱۴۰۴
+    | <a href="index.html">بازگشت به صفحه اصلی</a></p>
+</footer>
+
+<script>
+    // منوی موبایل
+    function toggleMenu() {
+        const menu = document.getElementById('navMenu');
+        menu.classList.toggle('show');
+    }
+
+    // بستن منو با کلیک روی لینک
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('show');
+        });
+    });
+</script>
+```
+
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زیر بار مدرک، رویایم شکست</title>
+    <style>
+        /* ==========================
+           متغیرهای رنگی و فونت
+        ========================== */
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --text-primary: #e8e9ed;
+            --text-secondary: #9ca3af;
+            --accent: #60a5fa;
+            --accent-hover: #3b82f6;
+            --border: #374151;
+        }
+
+```
+    /* ==========================
+       تنظیمات کلی
+    ========================== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Vazirmatn', 'Sahel', Tahoma, sans-serif;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.8;
+        font-size: 18px;
+        overflow-x: hidden;
+    }
+
+    /* ==========================
+       انیمیشن Fade In
+    ========================== */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    /* ==========================
+       Header و Navigation
+    ========================== */
+    header {
+        background-color: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: var(--accent);
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+    }
+
+    nav a {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+    }
+
+    nav a:hover {
+        color: var(--accent);
+        background-color: rgba(96, 165, 250, 0.1);
+    }
+
+    nav a.active {
+        color: var(--accent);
+        border-bottom: 2px solid var(--accent);
+    }
+
+    /* منوی موبایل */
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* ==========================
+       Main Container
+    ========================== */
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+    }
+
+    /* ==========================
+       صفحه اصلی - Hero Section
+    ========================== */
+    .hero {
+        text-align: center;
+        padding: 4rem 0;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        color: var(--accent);
+        line-height: 1.3;
+    }
+
+    .hero-intro {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 700px;
+        margin: 0 auto 3rem;
+        line-height: 2;
+    }
+
+    /* ==========================
+       کارت‌های موضوعات
+    ========================== */
+    .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+    }
+
+    .topic-card {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--text-primary);
+        display: block;
+    }
+
+    .topic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(96, 165, 250, 0.2);
+        border-color: var(--accent);
+    }
+
+    .topic-card h3 {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    .topic-card p {
+        color: var(--text-secondary);
+        font-style: italic;
+        font-size: 1rem;
+    }
+
+    /* ==========================
+       Blockquote
+    ========================== */
+    blockquote {
+        background-color: var(--bg-secondary);
+        border-right: 4px solid var(--accent);
+        padding: 1.5rem 2rem;
+        margin: 2rem 0;
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+    }
+
+    /* ==========================
+       Navigation Buttons
+    ========================== */
+    .page-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 4rem;
+        gap: 1rem;
+    }
+
+    .nav-btn {
+        background-color: var(--accent);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-family: inherit;
+    }
+
+    .nav-btn:hover {
+        background-color: var(--accent-hover);
+        transform: scale(1.02);
+    }
+
+    .nav-btn.secondary {
+        background-color: var(--bg-secondary);
+        border: 1px solid var(--border);
+    }
+
+    .nav-btn.secondary:hover {
+        border-color: var(--accent);
+        background-color: rgba(96, 165, 250, 0.1);
+    }
+
+    /* ==========================
+       Footer
+    ========================== */
+    footer {
+        background-color: var(--bg-secondary);
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 2rem 1.5rem;
+        margin-top: 4rem;
+        color: var(--text-secondary);
+    }
+
+    footer a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* ==========================
+       Responsive Design
+    ========================== */
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: block;
+        }
+
+        nav ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background-color: var(--bg-secondary);
+            flex-direction: column;
+            padding: 1rem;
+            gap: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        nav ul.show {
+            display: flex;
+        }
+
+        nav a {
+            display: block;
+            padding: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+        }
+
+        .hero-intro {
+            font-size: 1rem;
+        }
+
+        .topics-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-navigation {
+            flex-direction: column;
+        }
+
+        .nav-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            font-size: 16px;
+        }
+
+        .container {
+            padding: 2rem 1rem;
+        }
+
+        .hero {
+            padding: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">زیر بار مدرک، رویایم شکست</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" class="active">صفحه اصلی</a></li>
+                    <li><a href="gifted.html">مدارس تیزهوشان</a></li>
+                    <li><a href="forced-experiment.html">تجربی اجباری</a></li>
+                    <li><a href="lost-dreams.html">فدا شدن علایق</a></li>
+                    <li><a href="job-crisis.html">بازار کار</a></li>
+                    <li><a href="about.html">درباره من</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+```
+<!-- Main Content -->
+<main class="container fade-in">
+    <section class="hero">
+        <h1>زیر بار مدرک، رویایم شکست</h1>
+        <div class="hero-intro">
+            <p>من یک دانش‌آموزم. نه منتقد نظام آموزشی، نه کسی که از درس خواندن متنفر است.<br>
+            فقط کسی که خسته شده از تلاش بی‌احساس.</p>
+            
+            <p>این سایت داستان من است. داستان هزاران نوجوانی که زیر فشار نمرات، رتبه‌ها، و انتظارات، رویاهایشان را گم کرده‌اند.</p>
+            
+            <p><strong>اینجا جایی است که صدای ما شنیده شود.</strong></p>
+        </div>
+    </section>
+
+    <!-- کارت‌های موضوعات -->
+    <section class="topics-grid">
+        <a href="gifted.html" class="topic-card">
+            <h3>🎓 مدارس تیزهوشان</h3>
+            <p>«جایی که یاد گرفتم سریع‌تر بدوم، نه عمیق‌تر فکر کنم»</p>
+        </a>
+
+        <a href="forced-experiment.html" class="topic-card">
+            <h3>🧪 رشته تجربی اجباری</h3>
+            <p>«انتخابی که انتخاب من نبود»</p>
+        </a>
+
+        <a href="lost-dreams.html" class="topic-card">
+            <h3>🎨 فدا شدن علایق</h3>
+            <p>«من هنوز شعر می‌نویسم، ولی فقط تو حاشیه جزوه‌هام»</p>
+        </a>
+
+        <a href="job-crisis.html" class="topic-card">
+            <h3>💼 بازار کار و ناامیدی</h3>
+            <p>«بعد از ۱۲ سال درس، حالا چی؟»</p>
+        </a>
+
+        <a href="about.html" class="topic-card">
+            <h3>👤 درباره من</h3>
+            <p>«بیا باهم حرف بزنیم»</p>
+        </a>
+    </section>
+
+    <div class="page-navigation">
+        <a href="gifted.html" class="nav-btn">شروع خواندن →</a>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>ساخته شده با درد و امید توسط یک دانش‌آموز ایرانی</p>
+    <p>۱۴۰۴ | <a href="#">بازگشت به بالا ↑</a></p>
+</footer>
+
+<script>
+    // منوی موبایل
+    function toggleMenu() {
+        const menu = document.getElementById('navMenu');
+        menu.classList.toggle('show');
+    }
+
+    // بستن منو با کلیک روی لینک
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('show');
+        });
+    });
+</script>
+```
+
+</body>
+</html>
